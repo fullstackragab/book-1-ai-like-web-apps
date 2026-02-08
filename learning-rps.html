@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Learning Rock Paper Scissors</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      background: #f4f6f8;
+    }
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 420px;
+    }
+    button {
+      margin: 5px;
+      padding: 10px 16px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Learning Rock–Paper–Scissors</h1>
+    <p>Choose your move:</p>
+
+    <button onclick="play('rock')">Rock</button>
+    <button onclick="play('paper')">Paper</button>
+    <button onclick="play('scissors')">Scissors</button>
+
+    <p class="result" id="result"></p>
+    <p id="stats"></p>
+  </div>
+
+  <script>
+    let history = {
+      rock: 0,
+      paper: 0,
+      scissors: 0
+    };
+
+    function computerMove() {
+      // Find the player's most common move
+      let mostPlayed = 'rock';
+      if (history.paper > history[mostPlayed]) mostPlayed = 'paper';
+      if (history.scissors > history[mostPlayed]) mostPlayed = 'scissors';
+
+      // Counter the most common move
+      if (mostPlayed === 'rock') return 'paper';
+      if (mostPlayed === 'paper') return 'scissors';
+      if (mostPlayed === 'scissors') return 'rock';
+    }
+
+    function play(playerChoice) {
+      history[playerChoice]++;
+
+      let aiChoice = computerMove();
+      let resultText = "";
+
+      if (playerChoice === aiChoice) {
+        resultText = "Draw! You both chose " + playerChoice + ".";
+      } else if (
+        (playerChoice === 'rock' && aiChoice === 'scissors') ||
+        (playerChoice === 'paper' && aiChoice === 'rock') ||
+        (playerChoice === 'scissors' && aiChoice === 'paper')
+      ) {
+        resultText = "You win! " + playerChoice + " beats " + aiChoice + ".";
+      } else {
+        resultText = "AI wins! " + aiChoice + " beats " + playerChoice + ".";
+      }
+
+      document.getElementById("result").innerText = resultText;
+      document.getElementById("stats").innerText =
+        "Your moves so far — Rock: " + history.rock +
+        ", Paper: " + history.paper +
+        ", Scissors: " + history.scissors;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My First Smart App</title>
+</head>
+<body>
+  <h1>Smart Guessing Game</h1>
+  <p>Think of a number between 1 and 100.</p>
+  <p id="question">Is your number greater than 50?</p>
+
+  <button onclick="answerYes()">Yes</button>
+  <button onclick="answerNo()">No</button>
+
+  <script>
+    let min = 1;
+    let max = 100;
+
+    function askQuestion() {
+      let mid = Math.floor((min + max) / 2);
+      document.getElementById("question").innerText =
+        "Is your number greater than " + mid + "?";
+    }
+
+    function answerYes() {
+      let mid = Math.floor((min + max) / 2);
+      min = mid + 1;
+      checkDone();
+    }
+
+    function answerNo() {
+      let mid = Math.floor((min + max) / 2);
+      max = mid;
+      checkDone();
+    }
+
+    function checkDone() {
+      if (min === max) {
+        document.getElementById("question").innerText =
+          "Your number is " + min + "!";
+      } else {
+        askQuestion();
+      }
+    }
+  </script>
+</body>
+</html>

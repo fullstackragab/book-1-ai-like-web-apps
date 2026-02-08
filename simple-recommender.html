@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Recommendation App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      background: #f4f6f8;
+    }
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 420px;
+    }
+    button {
+      margin: 6px 6px 0 0;
+      padding: 10px 16px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Simple Recommendation App</h1>
+    <p>Answer a few questions, and I will recommend something for you.</p>
+
+    <p>What do you prefer?</p>
+    <button onclick="choose('action')">Action</button>
+    <button onclick="choose('relax')">Relax</button>
+
+    <p>Which do you like more?</p>
+    <button onclick="choose('solo')">Doing things alone</button>
+    <button onclick="choose('group')">Doing things with friends</button>
+
+    <p>What sounds better today?</p>
+    <button onclick="choose('indoor')">Indoor</button>
+    <button onclick="choose('outdoor')">Outdoor</button>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    let scores = {
+      movie: 0,
+      game: 0,
+      book: 0
+    };
+
+    function choose(option) {
+      if (option === 'action') {
+        scores.game += 2;
+        scores.movie += 1;
+      }
+      if (option === 'relax') {
+        scores.book += 2;
+      }
+      if (option === 'solo') {
+        scores.book += 1;
+      }
+      if (option === 'group') {
+        scores.game += 2;
+      }
+      if (option === 'indoor') {
+        scores.movie += 1;
+        scores.book += 1;
+      }
+      if (option === 'outdoor') {
+        scores.game += 2;
+      }
+
+      showRecommendation();
+    }
+
+    function showRecommendation() {
+      let best = 'movie';
+      if (scores.game > scores[best]) best = 'game';
+      if (scores.book > scores[best]) best = 'book';
+
+      let message = "I recommend: ";
+
+      if (best === 'movie') message += "Watch a movie 🎬";
+      if (best === 'game') message += "Play a game 🎮";
+      if (best === 'book') message += "Read a book 📖";
+
+      document.getElementById("result").innerText = message;
+    }
+  </script>
+</body>
+</html>
